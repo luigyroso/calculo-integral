@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>∫ Sustitución — Cálculo Integral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root {
+  --bg-deep: #080b12;
+  --bg-base: #0d1219;
+  --bg-card: #141c28;
+  --bg-card-hover: #1a2536;
+  --bg-elevated: #1e2a3a;
+  --accent: #00e4b8;
+  --accent-dim: #00e4b833;
+  --accent-glow: #00e4b844;
+  --accent2: #f7c948;
+  --accent2-dim: #f7c94833;
+  --accent3: #ff6b8a;
+  --accent3-dim: #ff6b8a33;
+  --text: #e8edf4;
+  --text-secondary: #8b98ab;
+  --text-dim: #4a5568;
+  --border: #1e2a3a;
+  --easy: #34d399;
+  --easy-bg: #34d39915;
+  --medium: #fbbf24;
+  --medium-bg: #fbbf2415;
+  --hard: #f87171;
+  --hard-bg: #f8717115;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(8, 11, 18, 0.88);
+}
+.header-inner { max-width: 720px; margin: 0 auto; padding: 16px 20px 12px; }
+.header-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.header-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), #00b894);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: var(--bg-deep);
+  font-family: var(--font-display);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.header-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+.header-sub { font-size: 0.75rem; color: var(--text-secondary); margin-left: 46px; margin-top: -2px; }
+
+.nav-tabs {
+  display: flex; gap: 4px; padding: 12px 20px 0;
+  max-width: 720px; margin: 0 auto;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0; padding: 10px 16px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent; border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 500; font-size: 0.85rem;
+  cursor: pointer; transition: all 0.25s;
+  position: relative; white-space: nowrap;
+}
+.nav-tab::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  width: 0; height: 2px; background: var(--accent);
+  border-radius: 2px; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-50%);
+}
+.nav-tab.active { color: var(--accent); background: var(--bg-card); }
+.nav-tab.active::after { width: 60%; }
+.nav-tab:hover:not(.active) { color: var(--text); }
+
+.main-content { max-width: 720px; margin: 0 auto; padding: 0 20px 100px; }
+.section { display: none; animation: fadeUp 0.4s ease; }
+.section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Lessons */
+.lesson-list { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
+.lesson-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+  cursor: pointer; transition: all 0.25s;
+  position: relative; overflow: hidden;
+}
+.lesson-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--accent); opacity: 0; transition: opacity 0.25s;
+}
+.lesson-card:hover, .lesson-card:active {
+  background: var(--bg-card-hover); border-color: var(--accent-dim); transform: translateX(2px);
+}
+.lesson-card:hover::before, .lesson-card:active::before { opacity: 1; }
+.lesson-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.lesson-name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 4px; }
+.lesson-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.lesson-arrow { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--text-dim); transition: all 0.25s; font-size: 1.1rem; }
+.lesson-card:hover .lesson-arrow { color: var(--accent); transform: translateY(-50%) translateX(3px); }
+
+.lesson-detail { padding-top: 16px; }
+.lesson-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: none; color: var(--accent);
+  font-family: var(--font-display); font-size: 0.85rem; font-weight: 500;
+  cursor: pointer; padding: 8px 0; margin-bottom: 16px;
+}
+.lesson-back:hover { text-decoration: underline; }
+.lesson-detail-title { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; margin-bottom: 8px; line-height: 1.2; }
+.lesson-detail-sub { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 24px; line-height: 1.6; }
+.lesson-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+.lesson-block h3 { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
+.lesson-block p, .lesson-block li { font-size: 0.9rem; line-height: 1.7; color: var(--text-secondary); }
+.lesson-block ul { padding-left: 18px; }
+.lesson-block li { margin-bottom: 6px; }
+.formula-box {
+  background: var(--bg-elevated); border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-sm); padding: 20px; margin: 16px 0;
+  text-align: center; font-size: 1.1rem;
+  box-shadow: 0 0 30px var(--accent-glow);
+  overflow-x: auto;
+}
+.formula-box .katex-display { margin: 0; }
+.example-box {
+  background: var(--bg-base); border-left: 3px solid var(--accent2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 16px 18px; margin: 14px 0;
+}
+.example-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.step { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.88rem; line-height: 1.6; }
+.step-num {
+  flex-shrink: 0; width: 22px; height: 22px;
+  background: var(--accent-dim); color: var(--accent); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; margin-top: 2px;
+}
+.step-content { flex: 1; color: var(--text-secondary); }
+.tip-box {
+  background: var(--accent2-dim); border: 1px solid rgba(247, 201, 72, 0.2);
+  border-radius: var(--radius-sm); padding: 14px 16px; margin: 14px 0;
+  display: flex; gap: 10px; font-size: 0.85rem; color: var(--accent2); line-height: 1.5;
+}
+.tip-icon { flex-shrink: 0; font-size: 1.1rem; }
+
+/* Exercises */
+.exercises-header { padding-top: 20px; margin-bottom: 16px; }
+.exercises-title { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin-bottom: 4px; }
+.exercises-progress { font-size: 0.82rem; color: var(--text-secondary); }
+.progress-bar { height: 4px; background: var(--bg-elevated); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #00b894); border-radius: 4px; transition: width 0.5s ease; width: 0%; }
+.diff-filter { display: flex; gap: 6px; margin: 16px 0; flex-wrap: wrap; }
+.diff-btn {
+  padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-secondary);
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+}
+.diff-btn.active, .diff-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.exercise-list { display: flex; flex-direction: column; gap: 12px; }
+.exercise-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s; }
+.exercise-card.completed { border-color: var(--accent-dim); }
+.exercise-top { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.exercise-meta { display: flex; align-items: center; justify-content: space-between; }
+.exercise-badge { padding: 3px 10px; border-radius: 12px; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+.badge-easy { background: var(--easy-bg); color: var(--easy); }
+.badge-medium { background: var(--medium-bg); color: var(--medium); }
+.badge-hard { background: var(--hard-bg); color: var(--hard); }
+.exercise-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); }
+.exercise-problem { font-size: 1.15rem; padding: 6px 0; overflow-x: auto; }
+.exercise-check {
+  display: flex; align-items: center; gap: 6px; color: var(--accent);
+  font-size: 0.78rem; font-family: var(--font-display); cursor: pointer;
+  background: none; border: none; font-weight: 500;
+}
+.exercise-check.checked { opacity: 0.6; }
+.exercise-actions { display: flex; gap: 8px; padding: 0 20px 16px; }
+.ex-btn {
+  flex: 1; padding: 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg-elevated);
+  color: var(--text-secondary); font-family: var(--font-display);
+  font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.ex-btn:hover, .ex-btn:active { border-color: var(--accent-dim); color: var(--accent); background: var(--accent-dim); }
+.ex-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.exercise-hint, .exercise-solution { display: none; padding: 0 20px 18px; animation: fadeIn 0.3s ease; }
+.exercise-hint.show, .exercise-solution.show { display: block; }
+.hint-content { background: var(--accent2-dim); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.88rem; color: var(--accent2); line-height: 1.5; }
+.solution-content { background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; overflow-x: auto; }
+.solution-content .step { margin-bottom: 12px; }
+.solution-result { background: var(--accent-dim); border-radius: var(--radius-sm); padding: 14px; margin-top: 12px; text-align: center; font-weight: 600; color: var(--accent); overflow-x: auto; }
+
+/* Exam */
+.exam-intro { padding-top: 20px; text-align: center; }
+.exam-icon {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--accent3), #e84393);
+  border-radius: 20px; display: flex; align-items: center; justify-content: center;
+  font-size: 32px; margin: 0 auto 20px;
+  box-shadow: 0 0 40px var(--accent3-dim);
+}
+.exam-title { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; }
+.exam-desc { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; max-width: 360px; margin: 0 auto 24px; }
+.exam-stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 28px; }
+.exam-stat { text-align: center; }
+.exam-stat-val { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--accent3); }
+.exam-stat-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.start-exam-btn {
+  padding: 14px 36px;
+  background: linear-gradient(135deg, var(--accent3), #e84393);
+  border: none; border-radius: var(--radius); color: white;
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 4px 20px var(--accent3-dim);
+}
+.start-exam-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 30px var(--accent3-dim); }
+.exam-active { padding-top: 16px; display: none; }
+.exam-active.show { display: block; }
+.exam-timer-bar {
+  position: sticky; top: 90px; z-index: 50;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+}
+.exam-timer { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 600; color: var(--accent3); }
+.exam-timer.warning { color: var(--medium); }
+.exam-timer.danger { color: var(--hard); animation: pulse 1s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.exam-score-display { font-family: var(--font-display); font-size: 0.85rem; color: var(--text-secondary); }
+.exam-problem { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; }
+.exam-problem-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent3); letter-spacing: 0.06em; margin-bottom: 10px; }
+.exam-problem-pts { float: right; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-dim); background: var(--bg-elevated); padding: 2px 8px; border-radius: 10px; }
+.exam-problem-text { font-size: 1.1rem; margin-bottom: 14px; overflow-x: auto; }
+.exam-answer-area { display: flex; gap: 8px; }
+.exam-reveal-btn {
+  flex: 1; padding: 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--accent3-dim); background: transparent; color: var(--accent3);
+  font-family: var(--font-display); font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+}
+.exam-reveal-btn:hover { background: var(--accent3-dim); }
+.exam-self-score { display: none; gap: 6px; padding-top: 10px; animation: fadeIn 0.3s; }
+.exam-self-score.show { display: flex; }
+.score-btn {
+  flex: 1; padding: 8px; border-radius: var(--radius-xs);
+  border: 1px solid var(--border); background: transparent;
+  font-family: var(--font-display); font-size: 0.75rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+}
+.score-btn.correct { color: var(--easy); border-color: var(--easy); }
+.score-btn.correct:hover, .score-btn.correct.selected { background: var(--easy-bg); }
+.score-btn.partial { color: var(--medium); border-color: var(--medium); }
+.score-btn.partial:hover, .score-btn.partial.selected { background: var(--medium-bg); }
+.score-btn.wrong { color: var(--hard); border-color: var(--hard); }
+.score-btn.wrong:hover, .score-btn.wrong.selected { background: var(--hard-bg); }
+.end-exam-btn {
+  display: block; width: 100%; padding: 14px;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--text);
+  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; margin-top: 8px; transition: all 0.2s;
+}
+.end-exam-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+.exam-results { display: none; text-align: center; padding-top: 40px; animation: fadeUp 0.5s ease; }
+.exam-results.show { display: block; }
+.results-score {
+  font-family: var(--font-display); font-weight: 900; font-size: 3.5rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.results-label { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px; }
+.retry-btn { padding: 12px 32px; background: var(--accent3); border: none; border-radius: var(--radius-sm); color: white; font-family: var(--font-display); font-weight: 600; cursor: pointer; }
+.exam-solution { display: none; animation: fadeIn 0.3s; margin-top: 12px; }
+.exam-solution.show { display: block; }
+
+/* Formulas */
+.formulas-section { padding-top: 20px; }
+.formulas-title { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin-bottom: 16px; }
+.formula-group { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; }
+.formula-group-header {
+  padding: 14px 18px; background: var(--bg-elevated);
+  font-family: var(--font-display); font-weight: 600; font-size: 0.92rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none;
+}
+.formula-group-header .chevron { transition: transform 0.25s; font-size: 0.8rem; color: var(--text-dim); }
+.formula-group.open .chevron { transform: rotate(180deg); }
+.formula-group-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.formula-group.open .formula-group-body { max-height: 2000px; }
+.formula-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-top: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+.formula-row:first-child { border-top: none; }
+.formula-label { font-size: 0.8rem; color: var(--text-secondary); flex-shrink: 0; }
+.formula-math { font-size: 0.95rem; text-align: right; overflow-x: auto; }
+.pattern-table { width: 100%; border-collapse: collapse; }
+.pattern-table th { text-align: left; padding: 10px 18px; font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+.pattern-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: middle; overflow-x: auto; }
+.pattern-table tr:last-child td { border-bottom: none; }
+
+.katex { color: var(--text); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.katex-display > .katex { white-space: normal; }
+
+@media (min-width: 640px) {
+  .header-inner { padding: 20px 24px 14px; }
+  .nav-tabs { padding: 14px 24px 0; }
+  .main-content { padding: 0 24px 100px; }
+  .lesson-detail-title { font-size: 1.8rem; }
+}
+@media (max-width: 380px) {
+  .nav-tab { padding: 8px 12px; font-size: 0.78rem; }
+  .formula-row { flex-direction: column; align-items: flex-start; }
+  .formula-math { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-icon">∫</div>
+      <div class="header-title">Sustitución Integral</div>
+    </div>
+    <div class="header-sub">Cálculo Integral · Uniandes</div>
+  </div>
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-section="lecciones">Lecciones</button>
+    <button class="nav-tab" data-section="ejercicios">Ejercicios</button>
+    <button class="nav-tab" data-section="parcial">Modo Parcial</button>
+    <button class="nav-tab" data-section="formulario">Formulario</button>
+  </nav>
+</header>
+
+<main class="main-content">
+
+<div class="section active" id="sec-lecciones">
+  <div class="lesson-list" id="lessonList">
+    <div class="lesson-card" data-lesson="1">
+      <div class="lesson-num">Lección 01</div>
+      <div class="lesson-name">¿Qué es la sustitución?</div>
+      <div class="lesson-desc">El concepto fundamental, cuándo usarla, y la fórmula mágica</div>
+      <span class="lesson-arrow">→</span>
+    </div>
+    <div class="lesson-card" data-lesson="2">
+      <div class="lesson-num">Lección 02</div>
+      <div class="lesson-name">Sustituciones lineales</div>
+      <div class="lesson-desc">Los casos más directos: potencias, trigonométricas simples</div>
+      <span class="lesson-arrow">→</span>
+    </div>
+    <div class="lesson-card" data-lesson="3">
+      <div class="lesson-num">Lección 03</div>
+      <div class="lesson-name">Sustituciones con raíces</div>
+      <div class="lesson-desc">Cuando aparecen raíces cuadradas y expresiones radicales</div>
+      <span class="lesson-arrow">→</span>
+    </div>
+    <div class="lesson-card" data-lesson="4">
+      <div class="lesson-num">Lección 04</div>
+      <div class="lesson-name">Sustituciones trigonométricas</div>
+      <div class="lesson-desc">sin, cos, tan — identidades que simplifican la integral</div>
+      <span class="lesson-arrow">→</span>
+    </div>
+    <div class="lesson-card" data-lesson="5">
+      <div class="lesson-num">Lección 05</div>
+      <div class="lesson-name">Sustituciones "no obvias"</div>
+      <div class="lesson-desc">Las que no se ven a primera vista y requieren creatividad</div>
+      <span class="lesson-arrow">→</span>
+    </div>
+    <div class="lesson-card" data-lesson="6">
+      <div class="lesson-num">Lección 06</div>
+      <div class="lesson-name">Trucos y patrones comunes</div>
+      <div class="lesson-desc">Reconocimiento de patrones, trampas de parcial, tips</div>
+      <span class="lesson-arrow">→</span>
+    </div>
+  </div>
+  <div class="lesson-detail" id="lessonDetail" style="display:none;"></div>
+</div>
+
+<div class="section" id="sec-ejercicios">
+  <div class="exercises-header">
+    <div class="exercises-title">Ejercicios</div>
+    <div class="exercises-progress">Completados: <span id="completedCount">0</span> / <span id="totalCount">15</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="diff-filter">
+    <button class="diff-btn active" data-diff="all">Todos</button>
+    <button class="diff-btn" data-diff="easy">Fácil</button>
+    <button class="diff-btn" data-diff="medium">Medio</button>
+    <button class="diff-btn" data-diff="hard">Difícil</button>
+  </div>
+  <div class="exercise-list" id="exerciseList"></div>
+</div>
+
+<div class="section" id="sec-parcial">
+  <div class="exam-intro" id="examIntro">
+    <div class="exam-icon">📝</div>
+    <div class="exam-title">Modo Parcial</div>
+    <div class="exam-desc">Simulacro tipo parcial de Cálculo Integral. Resuelve los problemas como si estuvieras en el examen.</div>
+    <div class="exam-stats">
+      <div class="exam-stat"><div class="exam-stat-val">6</div><div class="exam-stat-label">Problemas</div></div>
+      <div class="exam-stat"><div class="exam-stat-val">45</div><div class="exam-stat-label">Minutos</div></div>
+      <div class="exam-stat"><div class="exam-stat-val">30</div><div class="exam-stat-label">Puntos</div></div>
+    </div>
+    <button class="start-exam-btn" id="startExamBtn">Comenzar Parcial</button>
+  </div>
+  <div class="exam-active" id="examActive">
+    <div class="exam-timer-bar">
+      <div class="exam-timer" id="examTimer">45:00</div>
+      <div class="exam-score-display">Puntos: <span id="examScoreVal">0</span>/30</div>
+    </div>
+    <div id="examProblems"></div>
+    <button class="end-exam-btn" id="endExamBtn">Terminar Parcial</button>
+  </div>
+  <div class="exam-results" id="examResults">
+    <div class="results-score" id="finalScore">0/30</div>
+    <div class="results-label">Tu puntaje</div>
+    <button class="retry-btn" id="retryBtn">Intentar de nuevo</button>
+  </div>
+</div>
+
+<div class="section" id="sec-formulario">
+  <div class="formulas-section">
+    <div class="formulas-title">Formulario Rápido</div>
+    <div id="formulaGroups"></div>
+  </div>
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+// Render math in an element after inserting HTML
+function renderMath(el) {
+  if (!el) el = document.body;
+  renderMathInElement(el, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '\\[', right: '\\]', display: true },
+      { left: '\\(', right: '\\)', display: false }
+    ],
+    throwOnError: false
+  });
+}
+
+// ===================== DATA =====================
+const lessons = [
+  {
+    id: 1,
+    title: '¿Qué es la sustitución?',
+    subtitle: 'La regla de la cadena al revés. Es la herramienta #1 para resolver integrales que no son directas.',
+    blocks: [
+      {
+        title: 'La idea central',
+        html: `<p>Cuando derivas una función compuesta usas la <strong>regla de la cadena</strong>:</p>
+        <div class="formula-box">$$\\frac{d}{dx}[F(g(x))] = F'(g(x)) \\cdot g'(x)$$</div>
+        <p>La sustitución es el proceso inverso. Si ves una integral con esa estructura, puedes "deshacer" la cadena:</p>
+        <div class="formula-box">$$\\int f(g(x)) \\cdot g'(x)\\, dx = \\int f(u)\\, du$$</div>
+        <p>donde \\(u = g(x)\\) y \\(du = g'(x)\\, dx\\).</p>`
+      },
+      {
+        title: '¿Cuándo usar sustitución?',
+        html: `<ul>
+          <li>Ves una <strong>función compuesta</strong>: algo adentro de algo (ej: \\(\\cos(x^2)\\), \\(e^{\\sin x}\\), \\(\\sqrt{3x+1}\\))</li>
+          <li>La <strong>derivada del "algo interior"</strong> (o algo proporcional) aparece multiplicando</li>
+          <li>La integral no es directa de tabla</li>
+        </ul>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <span>Pregúntate: "¿Qué parte de esta integral se simplificaría si le diera un nombre \\(u\\)?" — esa es tu sustitución.</span>
+        </div>`
+      },
+      {
+        title: 'El procedimiento paso a paso',
+        html: `<div class="step"><span class="step-num">1</span><span class="step-content">Identifica \\(u = g(x)\\) — la parte "interior" o complicada</span></div>
+        <div class="step"><span class="step-num">2</span><span class="step-content">Calcula \\(du = g'(x)\\,dx\\)</span></div>
+        <div class="step"><span class="step-num">3</span><span class="step-content">Despeja \\(dx\\) en términos de \\(du\\) (y si queda alguna \\(x\\), exprésala en términos de \\(u\\))</span></div>
+        <div class="step"><span class="step-num">4</span><span class="step-content">Reescribe toda la integral en términos de \\(u\\)</span></div>
+        <div class="step"><span class="step-num">5</span><span class="step-content">Integra en \\(u\\)</span></div>
+        <div class="step"><span class="step-num">6</span><span class="step-content">Sustituye \\(u\\) de vuelta por \\(g(x)\\)</span></div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo</div>
+          <p>$$\\int 2x \\cos(x^2)\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = x^2\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(du = 2x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">Ya está perfecto: \\(2x\\,dx = du\\)</span></div>
+          <div class="step"><span class="step-num">4</span><span class="step-content">\\(\\displaystyle\\int \\cos(u)\\, du\\)</span></div>
+          <div class="step"><span class="step-num">5</span><span class="step-content">\\(= \\sin(u) + C\\)</span></div>
+          <div class="step"><span class="step-num">6</span><span class="step-content">\\(= \\sin(x^2) + C\\) ✓</span></div>
+        </div>`
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: 'Sustituciones lineales',
+    subtitle: 'Los casos más directos. Cuando el argumento interior es lineal (ax+b), la sustitución es casi automática.',
+    blocks: [
+      {
+        title: 'La regla para argumentos lineales',
+        html: `<p>Si tienes \\(\\int f(ax+b)\\,dx\\), haces \\(u = ax+b\\), entonces \\(du = a\\,dx\\) y:</p>
+        <div class="formula-box">$$\\int f(ax+b)\\,dx = \\frac{1}{a}\\int f(u)\\,du$$</div>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <span>Con la práctica, estas las puedes hacer mentalmente: "divides por la derivada interior".</span>
+        </div>`
+      },
+      {
+        title: 'Ejemplos resueltos',
+        html: `
+        <div class="example-box">
+          <div class="example-label">Ejemplo 1</div>
+          <p>$$\\int (2x+3)^7\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = 2x+3 \\implies du = 2\\,dx \\implies dx = \\frac{du}{2}\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\int u^7 \\cdot \\frac{du}{2} = \\frac{1}{2} \\cdot \\frac{u^8}{8} = \\frac{(2x+3)^8}{16} + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo 2</div>
+          <p>$$\\int \\cos(3x)\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = 3x \\implies du = 3\\,dx \\implies dx = \\frac{du}{3}\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\frac{1}{3}\\int \\cos(u)\\,du = \\frac{\\sin(3x)}{3} + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo 3</div>
+          <p>$$\\int e^{5x-1}\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = 5x-1 \\implies du = 5\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\frac{1}{5} e^{5x-1} + C\\)</span></div>
+        </div>`
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: 'Sustituciones con raíces',
+    subtitle: 'Cuando aparecen raíces, la clave es mirar si la derivada de lo que está dentro de la raíz aparece afuera.',
+    blocks: [
+      {
+        title: 'Estrategia general',
+        html: `<p>Para integrales como \\(\\int h(x)\\sqrt{g(x)}\\,dx\\):</p>
+        <ul>
+          <li>Si \\(h(x)\\) es proporcional a \\(g'(x)\\): sustituye \\(u = g(x)\\)</li>
+          <li>Si no, a veces conviene \\(u = \\sqrt{g(x)}\\) para eliminar la raíz</li>
+        </ul>`
+      },
+      {
+        title: 'Ejemplos resueltos',
+        html: `
+        <div class="example-box">
+          <div class="example-label">Ejemplo 1</div>
+          <p>$$\\int x\\sqrt{x^2+1}\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = x^2+1 \\implies du = 2x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(x\\,dx = \\frac{du}{2}\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">\\(\\displaystyle\\frac{1}{2}\\int \\sqrt{u}\\,du = \\frac{1}{2} \\cdot \\frac{2}{3}u^{3/2} = \\frac{(x^2+1)^{3/2}}{3} + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo 2</div>
+          <p>$$\\int \\frac{x}{\\sqrt{1-x^2}}\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = 1-x^2 \\implies du = -2x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle -\\frac{1}{2}\\int u^{-1/2}\\,du = -\\frac{1}{2}\\cdot 2u^{1/2} = -\\sqrt{1-x^2} + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo 3 — Sustitución radical</div>
+          <p>$$\\int \\frac{\\sqrt{1+x}}{\\sqrt{x}}\\, dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">Hacemos \\(u = \\sqrt{x}\\), entonces \\(x = u^2\\), \\(dx = 2u\\,du\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\int \\frac{\\sqrt{1+u^2}}{u} \\cdot 2u\\,du = 2\\int \\sqrt{1+u^2}\\,du\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">Esta integral se resuelve con sust. trigonométrica (\\(u = \\tan\\theta\\)). Lo clave: reconocer cuándo usar \\(u = \\sqrt{\\cdot}\\)</span></div>
+        </div>`
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: 'Sustituciones trigonométricas',
+    subtitle: 'Las identidades trigonométricas son tus mejores aliadas aquí.',
+    blocks: [
+      {
+        title: 'Patrones clave',
+        html: `<p>Estas sustituciones se usan cuando tienes expresiones cuadráticas bajo raíces:</p>
+        <div class="formula-box">$$\\sqrt{a^2 - x^2} \\longrightarrow x = a\\sin\\theta$$</div>
+        <div class="formula-box">$$\\sqrt{a^2 + x^2} \\longrightarrow x = a\\tan\\theta$$</div>
+        <div class="formula-box">$$\\sqrt{x^2 - a^2} \\longrightarrow x = a\\sec\\theta$$</div>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <span>Piensa en el triángulo rectángulo: estas sustituciones eliminan la raíz usando identidades pitagóricas.</span>
+        </div>`
+      },
+      {
+        title: 'Sustituciones con funciones trigonométricas directas',
+        html: `<p>Muchas veces la sustitución no es "trigonométrica" en el sentido clásico, sino que usas funciones trig como tu \\(u\\):</p>
+        <div class="example-box">
+          <div class="example-label">Ejemplo: \\(\\int \\tan(x)\\,dx\\)</div>
+          <div class="step"><span class="step-num">1</span><span class="step-content">Reescribir: \\(\\displaystyle\\int \\frac{\\sin x}{\\cos x}\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(u = \\cos x \\implies du = -\\sin x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">\\(\\displaystyle -\\int \\frac{du}{u} = -\\ln|\\cos x| + C = \\ln|\\sec x| + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo: \\(\\int \\sec^2(x)\\tan(x)\\,dx\\)</div>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = \\tan x \\implies du = \\sec^2 x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\int u\\,du = \\frac{u^2}{2} = \\frac{\\tan^2(x)}{2} + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo: \\(\\int \\sin^3(x)\\cos(x)\\,dx\\)</div>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = \\sin x \\implies du = \\cos x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\int u^3\\,du = \\frac{\\sin^4(x)}{4} + C\\)</span></div>
+        </div>`
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: 'Sustituciones "no obvias"',
+    subtitle: 'Aquí es donde se separan los que sacan 5.0 de los que sacan 3.0. Son las sustituciones creativas.',
+    blocks: [
+      {
+        title: '¿Por qué son difíciles?',
+        html: `<p>En estas integrales, la derivada del "interior" <strong>no aparece explícitamente</strong>. Tienes que:</p>
+        <ul>
+          <li>Hacer álgebra extra para expresar todo en \\(u\\)</li>
+          <li>A veces sumar y restar, multiplicar y dividir por lo mismo</li>
+          <li>Reconocer patrones disfrazados</li>
+        </ul>`
+      },
+      {
+        title: 'Técnicas clave',
+        html: `
+        <div class="example-box">
+          <div class="example-label">Técnica: completar el cuadrado</div>
+          <p>$$\\int \\frac{1}{x^2+4x+5}\\,dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">Completamos: \\(x^2+4x+5 = (x+2)^2 + 1\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(u = x+2 \\implies du = dx\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">\\(\\displaystyle\\int \\frac{du}{u^2+1} = \\arctan(u) = \\arctan(x+2) + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Técnica: sustitución para racionalizar</div>
+          <p>$$\\int \\frac{1}{1+e^x}\\,dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">Truco: reescribir como \\(\\displaystyle 1 - \\frac{e^x}{1+e^x}\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\int 1\\,dx - \\int \\frac{e^x}{1+e^x}\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">Para la segunda: \\(u = 1+e^x \\implies du = e^x\\,dx\\)</span></div>
+          <div class="step"><span class="step-num">4</span><span class="step-content">\\(x - \\ln|1+e^x| + C\\)</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">Técnica: sustitución + álgebra</div>
+          <p>$$\\int x\\sqrt{x+1}\\,dx$$</p>
+          <div class="step"><span class="step-num">1</span><span class="step-content">\\(u = x+1 \\implies x = u-1,\\; dx = du\\)</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-content">\\(\\displaystyle\\int (u-1)\\sqrt{u}\\,du = \\int (u^{3/2} - u^{1/2})\\,du\\)</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-content">\\(\\displaystyle = \\frac{2u^{5/2}}{5} - \\frac{2u^{3/2}}{3} = \\frac{2(x+1)^{5/2}}{5} - \\frac{2(x+1)^{3/2}}{3} + C\\)</span></div>
+        </div>`
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: 'Trucos y patrones comunes',
+    subtitle: 'Reconocer estos patrones te va a ahorrar minutos valiosos en el parcial.',
+    blocks: [
+      {
+        title: "Patrón 1: f'(x)/f(x)",
+        html: `<div class="formula-box">$$\\int \\frac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + C$$</div>
+        <p>Siempre que veas una fracción donde el numerador es la derivada del denominador, es un \\(\\ln\\) directo.</p>
+        <div class="example-box">
+          <div class="example-label">Ejemplo</div>
+          <p>$$\\int \\frac{1}{x\\ln x}\\,dx = \\int \\frac{1/x}{\\ln x}\\,dx = \\ln|\\ln x| + C$$</p>
+          <p style="margin-top:6px;font-size:0.82rem;">Porque \\(\\frac{d}{dx}[\\ln x] = \\frac{1}{x}\\), y el numerador es exactamente \\(1/x\\).</p>
+        </div>`
+      },
+      {
+        title: "Patrón 2: f'(x) · [f(x)]^n",
+        html: `<div class="formula-box">$$\\int f'(x) \\cdot [f(x)]^n\\,dx = \\frac{[f(x)]^{n+1}}{n+1} + C \\quad (n \\neq -1)$$</div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo</div>
+          <p>\\(\\displaystyle\\int \\frac{(\\ln x)^2}{x}\\,dx\\): aquí \\(f(x) = \\ln x\\), \\(f'(x) = 1/x\\), \\(n=2\\)</p>
+          <p style="margin-top:6px;">$$= \\frac{(\\ln x)^3}{3} + C$$</p>
+        </div>`
+      },
+      {
+        title: 'Patrón 3: exponencial compuesta',
+        html: `<div class="formula-box">$$\\int f'(x) \\cdot e^{f(x)}\\,dx = e^{f(x)} + C$$</div>
+        <div class="example-box">
+          <div class="example-label">Ejemplo</div>
+          <p>$$\\int \\cos(x) \\cdot e^{\\sin x}\\,dx = e^{\\sin x} + C$$</p>
+        </div>`
+      },
+      {
+        title: 'Trampas frecuentes en parciales',
+        html: `<ul>
+          <li><strong>Olvidar el factor constante:</strong> si \\(du = 3x^2\\,dx\\) pero solo tienes \\(x^2\\,dx\\), necesitas \\(\\frac{1}{3}du\\)</li>
+          <li><strong>No volver a \\(x\\):</strong> la respuesta final debe estar en la variable original</li>
+          <li><strong>Confundir \\(\\int \\frac{1}{u}\\,du\\) con la regla de potencias:</strong> \\(\\int u^{-1}\\,du = \\ln|u|\\), NO \\(\\frac{u^0}{0}\\)</li>
+          <li><strong>Sustitución parcial:</strong> si después de sustituir te queda una \\(x\\) suelta, necesitas despejarla de \\(u\\)</li>
+        </ul>
+        <div class="tip-box">
+          <span class="tip-icon">🎯</span>
+          <span><strong>Pro tip del parcial:</strong> siempre verifica derivando tu respuesta. Si al derivar recuperas el integrando, está bien.</span>
+        </div>`
+      }
+    ]
+  }
+];
+
+const exercises = [
+  { id:1, difficulty:'easy', problem:'\\int x \\cos(x^2)\\, dx', hint:'Haz \\(u = x^2\\). ¿Cuánto es \\(du\\)?',
+    steps:['\\(u = x^2 \\implies du = 2x\\,dx \\implies x\\,dx = \\tfrac{du}{2}\\)','\\(\\tfrac{1}{2}\\int \\cos(u)\\,du = \\tfrac{1}{2}\\sin(u) + C\\)'],
+    result:'\\frac{1}{2}\\sin(x^2) + C' },
+  { id:2, difficulty:'easy', problem:'\\int (2x+3)^7\\, dx', hint:'Sustitución lineal: \\(u = 2x+3\\)',
+    steps:['\\(u = 2x+3 \\implies du = 2\\,dx \\implies dx = \\tfrac{du}{2}\\)','\\(\\tfrac{1}{2}\\int u^7\\,du = \\tfrac{1}{2}\\cdot\\tfrac{u^8}{8} = \\tfrac{u^8}{16}\\)'],
+    result:'\\frac{(2x+3)^8}{16} + C' },
+  { id:3, difficulty:'easy', problem:'\\int e^{\\sin x} \\cos x\\, dx', hint:'\\(u = \\sin x\\). ¿Qué es \\(du\\)?',
+    steps:['\\(u = \\sin x \\implies du = \\cos x\\,dx\\)','\\(\\int e^u\\,du = e^u + C\\)'],
+    result:'e^{\\sin x} + C' },
+  { id:4, difficulty:'easy', problem:'\\int x^2 e^{x^3}\\, dx', hint:'\\(u = x^3\\). ¿Cuánto vale \\(du\\)?',
+    steps:['\\(u = x^3 \\implies du = 3x^2\\,dx \\implies x^2\\,dx = \\tfrac{du}{3}\\)','\\(\\tfrac{1}{3}\\int e^u\\,du = \\tfrac{1}{3}e^u\\)'],
+    result:'\\frac{1}{3}e^{x^3} + C' },
+  { id:5, difficulty:'easy', problem:'\\int \\sin^3(x)\\cos(x)\\, dx', hint:'\\(u = \\sin x\\). El \\(\\cos(x)\\,dx\\) es exactamente \\(du\\).',
+    steps:['\\(u = \\sin x \\implies du = \\cos x\\,dx\\)','\\(\\int u^3\\,du = \\tfrac{u^4}{4}\\)'],
+    result:'\\frac{\\sin^4(x)}{4} + C' },
+  { id:6, difficulty:'medium', problem:'\\int \\frac{x}{\\sqrt{1-x^2}}\\, dx', hint:'\\(u = 1 - x^2\\). OJO: \\(du\\) tiene un signo negativo.',
+    steps:['\\(u = 1-x^2 \\implies du = -2x\\,dx \\implies x\\,dx = -\\tfrac{du}{2}\\)','\\(-\\tfrac{1}{2}\\int u^{-1/2}\\,du = -\\tfrac{1}{2} \\cdot 2u^{1/2} = -\\sqrt{u}\\)'],
+    result:'-\\sqrt{1-x^2} + C' },
+  { id:7, difficulty:'medium', problem:'\\int \\tan(x)\\, dx', hint:'Reescribe \\(\\tan(x) = \\frac{\\sin(x)}{\\cos(x)}\\). Luego \\(u = \\cos x\\).',
+    steps:['\\(\\displaystyle\\int \\frac{\\sin x}{\\cos x}\\,dx\\)','\\(u = \\cos x \\implies du = -\\sin x\\,dx\\)','\\(-\\int \\frac{du}{u} = -\\ln|u|\\)'],
+    result:'-\\ln|\\cos x| + C = \\ln|\\sec x| + C' },
+  { id:8, difficulty:'medium', problem:'\\int \\frac{1}{x \\ln x}\\, dx', hint:'\\(u = \\ln x\\). ¿Qué queda en el numerador?',
+    steps:['\\(u = \\ln x \\implies du = \\frac{1}{x}\\,dx\\)','\\(\\int \\frac{du}{u} = \\ln|u|\\)'],
+    result:'\\ln|\\ln x| + C' },
+  { id:9, difficulty:'medium', problem:'\\int \\sec^2(x)\\tan(x)\\, dx', hint:'\\(u = \\tan x\\). ¿Cuánto es \\(du\\)?',
+    steps:['\\(u = \\tan x \\implies du = \\sec^2 x\\,dx\\)','\\(\\int u\\,du = \\tfrac{u^2}{2}\\)'],
+    result:'\\frac{\\tan^2(x)}{2} + C' },
+  { id:10, difficulty:'medium', problem:'\\int \\frac{(\\ln x)^2}{x}\\, dx', hint:'\\(u = \\ln x\\). Es el patrón \\(f\'(x)\\cdot[f(x)]^n\\).',
+    steps:['\\(u = \\ln x \\implies du = \\frac{1}{x}\\,dx\\)','\\(\\int u^2\\,du = \\tfrac{u^3}{3}\\)'],
+    result:'\\frac{(\\ln x)^3}{3} + C' },
+  { id:11, difficulty:'medium', problem:'\\int \\frac{x}{(x^2+1)^2}\\, dx', hint:'\\(u = x^2+1\\). El numerador \\(x\\,dx\\) es proporcional a \\(du\\).',
+    steps:['\\(u = x^2+1 \\implies du = 2x\\,dx \\implies x\\,dx = \\tfrac{du}{2}\\)','\\(\\tfrac{1}{2}\\int u^{-2}\\,du = \\tfrac{1}{2} \\cdot \\tfrac{u^{-1}}{-1} = -\\tfrac{1}{2u}\\)'],
+    result:'-\\frac{1}{2(x^2+1)} + C' },
+  { id:12, difficulty:'hard', problem:'\\int \\frac{1}{1+e^x}\\, dx', hint:'Truco: reescribe \\(\\frac{1}{1+e^x} = 1 - \\frac{e^x}{1+e^x}\\)',
+    steps:['Reescribir: \\(\\displaystyle 1 - \\frac{e^x}{1+e^x}\\)','\\(\\displaystyle\\int 1\\,dx - \\int \\frac{e^x}{1+e^x}\\,dx\\)','Para la segunda: \\(u = 1+e^x \\implies du = e^x\\,dx\\)','\\(x - \\ln|1+e^x|\\)'],
+    result:'x - \\ln(1+e^x) + C' },
+  { id:13, difficulty:'hard', problem:'\\int x\\sqrt{x+1}\\, dx', hint:'\\(u = x+1\\), entonces \\(x = u-1\\). Reescribe todo en \\(u\\).',
+    steps:['\\(u = x+1 \\implies x = u-1,\\; dx = du\\)','\\(\\displaystyle\\int (u-1)\\sqrt{u}\\,du = \\int (u^{3/2} - u^{1/2})\\,du\\)','\\(= \\tfrac{2u^{5/2}}{5} - \\tfrac{2u^{3/2}}{3}\\)'],
+    result:'\\frac{2(x+1)^{5/2}}{5} - \\frac{2(x+1)^{3/2}}{3} + C' },
+  { id:14, difficulty:'hard', problem:'\\int \\frac{1}{x^2+4x+5}\\, dx', hint:'Completa el cuadrado: \\(x^2+4x+5 = (x+2)^2 + 1\\). Luego \\(u = x+2\\).',
+    steps:['Completar cuadrado: \\(x^2+4x+5 = (x+2)^2 + 1\\)','\\(u = x+2 \\implies du = dx\\)','\\(\\displaystyle\\int \\frac{du}{u^2+1} = \\arctan(u)\\)'],
+    result:'\\arctan(x+2) + C' },
+  { id:15, difficulty:'hard', problem:'\\int \\frac{\\sqrt{1+x}}{\\sqrt{x}}\\, dx', hint:'Intenta \\(u = \\sqrt{x}\\), entonces \\(x = u^2\\) y \\(dx = 2u\\,du\\).',
+    steps:['\\(u = \\sqrt{x} \\implies x = u^2,\\; dx = 2u\\,du\\)','\\(\\displaystyle\\int \\frac{\\sqrt{1+u^2}}{u} \\cdot 2u\\,du = 2\\int \\sqrt{1+u^2}\\,du\\)','Sust. trig: \\(u = \\tan\\theta\\) → se resuelve con identidades','\\(= u\\sqrt{1+u^2} + \\ln|u + \\sqrt{1+u^2}|\\)'],
+    result:'\\sqrt{x}\\sqrt{1+x} + \\ln\\left|\\sqrt{x} + \\sqrt{1+x}\\right| + C' }
+];
+
+const examProblems = [
+  { id:1, points:4, problem:'\\int \\frac{3x^2}{x^3 + 5}\\, dx',
+    steps:['\\(u = x^3+5 \\implies du = 3x^2\\,dx\\)','\\(\\int \\frac{du}{u} = \\ln|u|\\)'], result:'\\ln|x^3+5| + C' },
+  { id:2, points:5, problem:'\\int \\frac{e^{2x}}{1+e^{2x}}\\, dx',
+    steps:['\\(u = 1+e^{2x} \\implies du = 2e^{2x}\\,dx\\)','\\(\\frac{1}{2}\\int \\frac{du}{u} = \\frac{1}{2}\\ln|u|\\)'], result:'\\frac{1}{2}\\ln(1+e^{2x}) + C' },
+  { id:3, points:5, problem:'\\int x^3 \\sqrt{x^4+2}\\, dx',
+    steps:['\\(u = x^4+2 \\implies du = 4x^3\\,dx\\)','\\(\\frac{1}{4}\\int \\sqrt{u}\\,du = \\frac{1}{4}\\cdot \\frac{2}{3}u^{3/2} = \\frac{u^{3/2}}{6}\\)'], result:'\\frac{(x^4+2)^{3/2}}{6} + C' },
+  { id:4, points:5, problem:'\\int \\frac{\\cos(\\ln x)}{x}\\, dx',
+    steps:['\\(u = \\ln x \\implies du = \\frac{1}{x}\\,dx\\)','\\(\\int \\cos(u)\\,du = \\sin(u)\\)'], result:'\\sin(\\ln x) + C' },
+  { id:5, points:5, problem:'\\int \\frac{x+1}{x^2+2x+3}\\, dx',
+    steps:['Notar: \\(\\frac{d}{dx}(x^2+2x+3) = 2x+2 = 2(x+1)\\)','\\(\\frac{1}{2}\\int \\frac{2(x+1)}{x^2+2x+3}\\,dx\\)','\\(u = x^2+2x+3 \\implies du = 2(x+1)\\,dx\\)'],
+    result:'\\frac{1}{2}\\ln(x^2+2x+3) + C' },
+  { id:6, points:6, problem:'\\int \\frac{x}{\\sqrt{4-x^2}}\\, dx',
+    steps:['\\(u = 4-x^2 \\implies du = -2x\\,dx\\)','\\(-\\frac{1}{2}\\int u^{-1/2}\\,du = -\\frac{1}{2}\\cdot 2\\sqrt{u} = -\\sqrt{u}\\)'],
+    result:'-\\sqrt{4-x^2} + C' }
+];
+
+const formulaData = [
+  { title: 'Integrales básicas', rows: [
+    { label: 'Potencia', math: '\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\;(n\\neq -1)' },
+    { label: '1/x', math: '\\int \\frac{1}{x}\\,dx = \\ln|x| + C' },
+    { label: 'Exponencial', math: '\\int e^x\\,dx = e^x + C' },
+    { label: 'Base a', math: '\\int a^x\\,dx = \\frac{a^x}{\\ln a} + C' },
+    { label: 'Seno', math: '\\int \\sin x\\,dx = -\\cos x + C' },
+    { label: 'Coseno', math: '\\int \\cos x\\,dx = \\sin x + C' },
+    { label: 'Secante²', math: '\\int \\sec^2 x\\,dx = \\tan x + C' },
+    { label: 'Cosecante²', math: '\\int \\csc^2 x\\,dx = -\\cot x + C' },
+    { label: 'Sec·tan', math: '\\int \\sec x \\tan x\\,dx = \\sec x + C' },
+    { label: '1/(1+x²)', math: '\\int \\frac{1}{1+x^2}\\,dx = \\arctan x + C' },
+    { label: '1/√(1-x²)', math: '\\int \\frac{1}{\\sqrt{1-x^2}}\\,dx = \\arcsin x + C' },
+  ]},
+  { title: 'Patrones de sustitución', isTable: true, headers: ['Ves esto...', 'Haz u = ...'], rows: [
+    ['f(ax+b)', 'u = ax+b'],
+    ['f(x^n) \\cdot x^{n-1}', 'u = x^n'],
+    ['f(\\sin x) \\cdot \\cos x', 'u = \\sin x'],
+    ['f(\\cos x) \\cdot \\sin x', 'u = \\cos x'],
+    ['f(\\tan x) \\cdot \\sec^2 x', 'u = \\tan x'],
+    ['f(e^x) \\cdot e^x', 'u = e^x'],
+    ['f(\\ln x) \\cdot \\frac{1}{x}', 'u = \\ln x'],
+    ['\\frac{f\'(x)}{f(x)}', 'u = f(x) \\to \\ln|u|'],
+  ]},
+  { title: 'Sustituciones trigonométricas', rows: [
+    { label: '√(a²−x²)', math: 'x = a\\sin\\theta,\\; dx = a\\cos\\theta\\,d\\theta' },
+    { label: '√(a²+x²)', math: 'x = a\\tan\\theta,\\; dx = a\\sec^2\\theta\\,d\\theta' },
+    { label: '√(x²−a²)', math: 'x = a\\sec\\theta,\\; dx = a\\sec\\theta\\tan\\theta\\,d\\theta' },
+  ]},
+  { title: 'Identidades útiles', rows: [
+    { label: 'Pitagórica', math: '\\sin^2 x + \\cos^2 x = 1' },
+    { label: 'Pitagórica 2', math: '1 + \\tan^2 x = \\sec^2 x' },
+    { label: 'Ángulo doble', math: '\\cos^2 x = \\frac{1+\\cos 2x}{2}' },
+    { label: 'Ángulo doble', math: '\\sin^2 x = \\frac{1-\\cos 2x}{2}' },
+  ]}
+];
+
+// ===================== APP =====================
+
+function setupNav() {
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('sec-' + tab.dataset.section).classList.add('active');
+    });
+  });
+}
+
+function setupLessons() {
+  const list = document.getElementById('lessonList');
+  const detail = document.getElementById('lessonDetail');
+  list.querySelectorAll('.lesson-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = parseInt(card.dataset.lesson);
+      const lesson = lessons.find(l => l.id === id);
+      if (!lesson) return;
+      let html = `<button class="lesson-back" id="lessonBack">← Volver a lecciones</button>
+        <div class="lesson-detail-title">${lesson.title}</div>
+        <div class="lesson-detail-sub">${lesson.subtitle}</div>`;
+      lesson.blocks.forEach(block => {
+        html += `<div class="lesson-block"><h3>${block.title}</h3>${block.html}</div>`;
+      });
+      detail.innerHTML = html;
+      list.style.display = 'none';
+      detail.style.display = 'block';
+      renderMath(detail);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('lessonBack').addEventListener('click', () => {
+        detail.style.display = 'none';
+        list.style.display = 'flex';
+      });
+    });
+  });
+}
+
+// Exercises
+let completed = new Set();
+try { const s = localStorage.getItem('calc-completed'); if (s) completed = new Set(JSON.parse(s)); } catch(e) {}
+
+function renderExercises(filter) {
+  const list = document.getElementById('exerciseList');
+  const filtered = filter === 'all' ? exercises : exercises.filter(e => e.difficulty === filter);
+  const diffLabels = { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' };
+  const diffClass = { easy: 'badge-easy', medium: 'badge-medium', hard: 'badge-hard' };
+  list.innerHTML = filtered.map(ex => `
+    <div class="exercise-card ${completed.has(ex.id) ? 'completed' : ''}" data-id="${ex.id}">
+      <div class="exercise-top">
+        <div class="exercise-meta">
+          <span class="exercise-badge ${diffClass[ex.difficulty]}">${diffLabels[ex.difficulty]}</span>
+          <button class="exercise-check ${completed.has(ex.id) ? 'checked' : ''}" data-id="${ex.id}">${completed.has(ex.id) ? '✓ Hecho' : '○ Marcar'}</button>
+        </div>
+        <div class="exercise-problem">$$${ex.problem}$$</div>
+      </div>
+      <div class="exercise-actions">
+        <button class="ex-btn hint-btn" data-id="${ex.id}">💡 Pista</button>
+        <button class="ex-btn sol-btn" data-id="${ex.id}">📖 Ver solución</button>
+      </div>
+      <div class="exercise-hint" id="hint-${ex.id}">
+        <div class="hint-content">💡 ${ex.hint}</div>
+      </div>
+      <div class="exercise-solution" id="sol-${ex.id}">
+        <div class="solution-content">
+          ${ex.steps.map((s,i) => `<div class="step"><span class="step-num">${i+1}</span><span class="step-content">${s}</span></div>`).join('')}
+          <div class="solution-result">$$${ex.result}$$</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  renderMath(list);
+  // Events
+  list.querySelectorAll('.hint-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById('hint-' + btn.dataset.id);
+      const wasShown = el.classList.contains('show');
+      el.classList.toggle('show');
+      btn.classList.toggle('active');
+      if (!wasShown) renderMath(el);
+    });
+  });
+  list.querySelectorAll('.sol-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById('sol-' + btn.dataset.id);
+      const wasShown = el.classList.contains('show');
+      el.classList.toggle('show');
+      btn.classList.toggle('active');
+      if (!wasShown) renderMath(el);
+    });
+  });
+  list.querySelectorAll('.exercise-check').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id);
+      if (completed.has(id)) { completed.delete(id); btn.classList.remove('checked'); btn.innerHTML = '○ Marcar'; btn.closest('.exercise-card').classList.remove('completed'); }
+      else { completed.add(id); btn.classList.add('checked'); btn.innerHTML = '✓ Hecho'; btn.closest('.exercise-card').classList.add('completed'); }
+      localStorage.setItem('calc-completed', JSON.stringify([...completed]));
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress() {
+  document.getElementById('completedCount').textContent = completed.size;
+  document.getElementById('progressFill').style.width = (completed.size / exercises.length * 100) + '%';
+}
+
+function setupExercises() {
+  renderExercises('all');
+  updateProgress();
+  document.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderExercises(btn.dataset.diff);
+    });
+  });
+}
+
+// Exam
+let examTimer = null, examSeconds = 45*60, examScores = {};
+
+function startExam() {
+  examScores = {}; examSeconds = 45*60;
+  document.getElementById('examIntro').style.display = 'none';
+  document.getElementById('examActive').classList.add('show');
+  const container = document.getElementById('examProblems');
+  container.innerHTML = examProblems.map(p => `
+    <div class="exam-problem" data-id="${p.id}">
+      <div class="exam-problem-num">PROBLEMA ${p.id} <span class="exam-problem-pts">${p.points} pts</span></div>
+      <div class="exam-problem-text">$$${p.problem}$$</div>
+      <div class="exam-answer-area">
+        <button class="exam-reveal-btn" data-id="${p.id}">Ver solución</button>
+      </div>
+      <div class="exam-solution" id="exam-sol-${p.id}">
+        <div class="solution-content">
+          ${p.steps.map((s,i) => `<div class="step"><span class="step-num">${i+1}</span><span class="step-content">${s}</span></div>`).join('')}
+          <div class="solution-result">$$${p.result}$$</div>
+        </div>
+        <div class="exam-self-score" id="exam-score-${p.id}">
+          <button class="score-btn correct" data-id="${p.id}" data-score="${p.points}">✓ Correcto (${p.points}pts)</button>
+          <button class="score-btn partial" data-id="${p.id}" data-score="${Math.floor(p.points/2)}">~ Parcial (${Math.floor(p.points/2)}pts)</button>
+          <button class="score-btn wrong" data-id="${p.id}" data-score="0">✗ Mal (0pts)</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  renderMath(container);
+  container.querySelectorAll('.exam-reveal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sol = document.getElementById('exam-sol-' + btn.dataset.id);
+      sol.classList.add('show');
+      document.getElementById('exam-score-' + btn.dataset.id).classList.add('show');
+      renderMath(sol);
+      btn.style.display = 'none';
+    });
+  });
+  container.querySelectorAll('.score-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      examScores[btn.dataset.id] = parseInt(btn.dataset.score);
+      btn.parentElement.querySelectorAll('.score-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('examScoreVal').textContent = Object.values(examScores).reduce((a,b)=>a+b,0);
+    });
+  });
+  updateTimerDisplay();
+  examTimer = setInterval(() => {
+    examSeconds--;
+    if (examSeconds <= 0) { clearInterval(examTimer); examSeconds = 0; endExam(); }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('examTimer');
+  const m = Math.floor(examSeconds/60), s = examSeconds%60;
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'exam-timer';
+  if (examSeconds < 300) el.classList.add('danger');
+  else if (examSeconds < 600) el.classList.add('warning');
+}
+
+function endExam() {
+  clearInterval(examTimer);
+  const total = Object.values(examScores).reduce((a,b)=>a+b,0);
+  document.getElementById('examActive').classList.remove('show');
+  document.getElementById('examResults').classList.add('show');
+  document.getElementById('finalScore').textContent = total + '/30';
+}
+
+function setupExam() {
+  document.getElementById('startExamBtn').addEventListener('click', startExam);
+  document.getElementById('endExamBtn').addEventListener('click', endExam);
+  document.getElementById('retryBtn').addEventListener('click', () => {
+    document.getElementById('examResults').classList.remove('show');
+    document.getElementById('examIntro').style.display = 'block';
+  });
+}
+
+// Formulas
+function setupFormulas() {
+  const container = document.getElementById('formulaGroups');
+  container.innerHTML = formulaData.map((group, i) => {
+    let bodyHtml = '';
+    if (group.isTable) {
+      bodyHtml = `<table class="pattern-table">
+        <thead><tr>${group.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>${group.rows.map(row => `<tr>${row.map(cell => `<td>\\(${cell}\\)</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>`;
+    } else {
+      bodyHtml = group.rows.map(r => `
+        <div class="formula-row">
+          <span class="formula-label">${r.label}</span>
+          <span class="formula-math">\\(${r.math}\\)</span>
+        </div>
+      `).join('');
+    }
+    return `<div class="formula-group ${i === 0 ? 'open' : ''}" data-group="${i}">
+      <div class="formula-group-header">${group.title}<span class="chevron">▼</span></div>
+      <div class="formula-group-body">${bodyHtml}</div>
+    </div>`;
+  }).join('');
+  renderMath(container);
+  container.querySelectorAll('.formula-group-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const group = header.parentElement;
+      group.classList.toggle('open');
+      if (group.classList.contains('open')) renderMath(group);
+    });
+  });
+}
+
+// Init
+setupNav();
+setupLessons();
+setupExercises();
+setupExam();
+setupFormulas();
+</script>
+</body>
+</html>
